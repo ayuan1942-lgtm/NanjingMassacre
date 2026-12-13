@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铭记 · 南京大屠杀死难者纪念</title>
+<meta name="description" content="铭记历史，珍爱和平。南京大屠杀遇难同胞纪念网站。1937年12月13日，南京沦陷，30万以上同胞遇难。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0e10'/%3E%3Cpath d='M32 12c4 6 6 9 6 14a6 6 0 0 1-12 0c0-5 2-8 6-14z' fill='%23c9a86a'/%3E%3Crect x='27' y='30' width='10' height='24' rx='1' fill='%23e8e4dc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 雪花背景画布 -->
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<!-- 顶部导航 -->
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="返回顶部">
+    <span class="brand-mark">1937<span class="brand-slash">·</span>12<span class="brand-slash">·</span>13</span>
+    <span class="brand-text">铭记南京</span>
+  </a>
+  <nav class="site-nav" aria-label="主导航">
+    <a href="#overview">史实</a>
+    <a href="#numbers">数据</a>
+    <a href="#timeline">时间线</a>
+    <a href="#voices">证言</a>
+    <a href="#evidence">铁证</a>
+    <a href="#archives">影像</a>
+    <a href="#remembrance">铭记</a>
+  </nav>
+  <div class="lang-switch">
+    <span class="lang-icon" aria-hidden="true">◎</span>
+    <select class="lang-select" id="langSelect" aria-label="选择语言 / Select Language">
+      <option value="zh-CN">简体中文</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="en" selected>English</option>
+      <option value="ja">日本語</option>
+    </select>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- 阅读进度条 -->
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ========== 首屏 ========== -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-date reveal">
+        <span class="hero-date-line"></span>
+        <span>一九三七年十二月十三日</span>
+        <span class="hero-date-line"></span>
+      </div>
+      <h1 class="hero-title reveal">南京大屠杀</h1>
+      <p class="hero-en reveal">NANJING MASSACRE · 1937</p>
+      <div class="hero-number reveal">
+        <span class="hero-number-value" data-count="30">0</span><span class="hero-number-unit">万以上</span>
+      </div>
+      <p class="hero-number-label reveal">遇难同胞 · 平均每 12 秒逝去一个生命</p>
+      <p class="hero-quote reveal">"昭昭前事，惕惕后人；警钟长鸣，吾辈自强。"</p>
+      <div class="hero-candle reveal" aria-hidden="true">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+      </div>
+      <a class="scroll-cue" href="#overview" aria-label="向下浏览">
+        <span>向下 · 走进历史</span>
+        <span class="scroll-cue-arrow"></span>
+      </a>
+    </div>
+    <div class="hero-vertical" aria-hidden="true">以 国 之 名 &nbsp; 祭 我 同 胞</div>
+  </section>
+
+  <!-- ========== 史实概览 ========== -->
+  <section class="section overview" id="overview">
+    <div class="section-head reveal">
+      <span class="section-index">01</span>
+      <h2 class="section-title">那段不能忘却的历史</h2>
+      <p class="section-sub">THE HISTORY WE MUST NOT FORGET</p>
+    </div>
+    <div class="overview-grid">
+      <article class="overview-lead reveal">
+        <p>南京大屠杀，是 1937 年 12 月 13 日至 1938 年 1 月约六周内，侵华日军攻陷南京后，对平民和放下武器的战俘实施的屠杀、强奸、纵火、抢劫等暴行的统称，是二战史上"三大惨案"之一，被远东国际军事法庭定性为反人类罪行。</p>
+        <p>1937 年淞沪会战后，日军分三路进逼南京。12 月 13 日晨，日军攻入南京城，一场长达四十余天的浩劫由此开始。暴行最惨烈的时期，是 12 月 12 日至 21 日。</p>
+        <p class="overview-note">历史不会因时代变迁而改变，事实也不会因巧舌抵赖而消失。</p>
+      </article>
+      <div class="overview-facts">
+        <div class="fact-card reveal"><span class="fact-num">40<small>余天</small></span><span class="fact-label">屠杀持续</span></div>
+        <div class="fact-card reveal"><span class="fact-num">6<small>周</small></span><span class="fact-label">主要暴行期</span></div>
+        <div class="fact-card reveal"><span class="fact-num">1/3</span><span class="fact-label">建筑被毁</span></div>
+        <div class="fact-card reveal"><span class="fact-num">12<small>秒</small></span><span class="fact-label">平均遇难间隔</span></div>
+      </div>
+    </div>
+    <p class="source-line reveal">资料来源：侵华日军南京大屠杀遇难同胞纪念馆 · 百度百科"南京大屠杀"词条</p>
+  </section>
+
+  <!-- ========== 数据见证 ========== -->
+  <section class="section numbers" id="numbers">
+    <div class="section-head reveal">
+      <span class="section-index">02</span>
+      <h2 class="section-title">数字里的沉痛</h2>
+      <p class="section-sub">THE WEIGHT OF NUMBERS</p>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="30">0</span><small>万以上</small></div>
+        <div class="number-name">遇难同胞</div>
+        <div class="number-desc">南京审判战犯军事法庭判决书认定</div>
+      </div>
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="28">0</span><small>案</small></div>
+        <div class="number-name">集体屠杀</div>
+        <div class="number-desc">19 万余人，判决书记录在案</div>
+      </div>
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="858">0</span><small>案</small></div>
+        <div class="number-name">零散屠杀</div>
+        <div class="number-desc">15 万余人，经慈善机关收埋</div>
+      </div>
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="818">0</span><small>次</small></div>
+        <div class="number-name">东京审判开庭</div>
+        <div class="number-desc">419 名证人 · 4336 件证据</div>
+      </div>
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="19">0</span><small>位</small></div>
+        <div class="number-name">在世幸存者</div>
+        <div class="number-desc">截至 2026 年 12 月登记在册</div>
+      </div>
+      <div class="number-card reveal">
+        <div class="number-value"><span data-count="10">0</span><small>万+</small></div>
+        <div class="number-name">馆藏文物史料</div>
+        <div class="number-desc">件（套），守护历史真相</div>
+      </div>
+    </div>
+    <p class="source-line reveal">资料来源：求是网《南京大屠杀死难者人数不容篡改》· 纪念馆 2026 年新征文物史料发布会</p>
+  </section>
+
+  <!-- ========== 时间线 ========== -->
+  <section class="section timeline" id="timeline">
+    <div class="section-head reveal">
+      <span class="section-index">03</span>
+      <h2 class="section-title">历史时间线</h2>
+      <p class="section-sub">A TIMELINE OF HISTORY</p>
+    </div>
+    <div class="timeline-wrap">
+      <div class="timeline-axis" aria-hidden="true"></div>
+      <ol class="timeline-list">
+        <li class="timeline-item reveal"><div class="timeline-year">1931.09.18</div><div class="timeline-body"><h3>九一八事变</h3><p>日本侵占中国东北，揭开侵华战争序幕。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1937.07.07</div><div class="timeline-body"><h3>卢沟桥事变</h3><p>全面抗战爆发，中国人民抗日战争由局部走向全面。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1937.08.13</div><div class="timeline-body"><h3>淞沪会战</h3><p>中国军队坚守约三个月，粉碎日军"三个月灭亡中国"的迷梦。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1937.11.22</div><div class="timeline-body"><h3>安全区成立</h3><p>二十余位西方侨民成立南京安全区国际委员会，庇护难民。</p></div></li>
+        <li class="timeline-item reveal key"><div class="timeline-year">1937.12.13</div><div class="timeline-body"><h3>南京沦陷</h3><p>日军攻入南京城，开始了长达四十余天的惨绝人寰的大屠杀。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1938.01.12</div><div class="timeline-body"><h3>暴行渐止</h3><p>暴行外泄、国际压力骤增，日军签发通牒整肃军纪，大规模屠杀渐趋停止。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1945.09.09</div><div class="timeline-body"><h3>日军投降</h3><p>中国战区日军投降签字仪式在南京举行。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1946—1948</div><div class="timeline-body"><h3>正义审判</h3><p>东京审判与南京审判对侵略罪行作出清算，松井石根、谷寿夫等伏法。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">1995</div><div class="timeline-body"><h3>遇难者名单墙</h3><p>纪念馆建立名单墙，初刻 3000 个姓名，象征 30 万遇难同胞。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">2014.02.27</div><div class="timeline-body"><h3>国家公祭日</h3><p>全国人大常委会将每年 12 月 13 日设立为南京大屠杀死难者国家公祭日。</p></div></li>
+        <li class="timeline-item reveal key"><div class="timeline-year">2015.10.09</div><div class="timeline-body"><h3>世界记忆名录</h3><p>《南京大屠杀档案》列入联合国教科文组织《世界记忆名录》。</p></div></li>
+        <li class="timeline-item reveal"><div class="timeline-year">2026.12.13</div><div class="timeline-body"><h3>第十三个公祭日</h3><p>以国之名，祭我同胞。警钟长鸣，吾辈自强。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== 幸存者证言 ========== -->
+  <section class="section voices" id="voices">
+    <div class="section-head reveal">
+      <span class="section-index">04</span>
+      <h2 class="section-title">幸存者证言</h2>
+      <p class="section-sub">VOICES OF THE SURVIVORS</p>
+    </div>
+    <p class="voices-intro reveal">见证者在凋零，证言却永远留存。每一次讲述，都是把伤疤再揭开一次给别人看。</p>
+    <div class="voices-grid">
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>我老了，但是我还要讲。我活着一天，就要做一天历史的证人。</p>
+        <footer><span class="voice-name">夏淑琴</span><span class="voice-meta">1937 年时 8 岁 · 全家九口七人遇难</span></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>哪怕赔我一分钱，也要日本人承认他们的罪行。</p>
+        <footer><span class="voice-name">李秀英</span><span class="voice-meta">身中 30 余刀幸存 · 2004 年去世</span></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>有我们这些幸存者在，侵略历史想赖是赖不掉的。我们回忆这段历史，是要让侵略者承认、反省这段历史。</p>
+        <footer><span class="voice-name">阮定东</span><span class="voice-meta">2026 年 12 月 3 日去世 · 享年 89 岁</span></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>要记住历史，不要记住仇恨。</p>
+        <footer><span class="voice-name">李秀英</span><span class="voice-meta">临终遗言</span></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>日本兵抓住当地居民高乃生、邓银苟等八人，让他们把被打死的两匹马挖坑埋掉，然后把八个人绑在板凳上，砍下头来祭马，尸体有找到的，有没找到的……</p>
+        <footer><span class="voice-name">张春山</span><span class="voice-meta">见证人 · 1984 年证言时 84 岁 · 时值下雪天</span></footer>
+      </blockquote>
+      <blockquote class="voice-card reveal">
+        <span class="voice-quote-mark">"</span>
+        <p>我亲眼目睹日本兵砍下人头后，把头扔在马坟前，血满地……有个木匠被逼着给死马做了两个木牌，写着马的名字，牌子做完后，他也被杀了。</p>
+        <footer><span class="voice-name">朱成福</span><span class="voice-meta">见证人 · 1984 年原始证言</span></footer>
+      </blockquote>
+    </div>
+    <p class="source-line reveal">资料来源：新华日报《外婆的 89 年》· 新华社 · 纪念馆公众号 · 搜狐报道《南京大屠杀见证人揭露日军"杀人祭马"暴行》（雨花台区 1984 年 18 盒原始证言录音）</p>
+  </section>
+
+  <!-- ========== 铁证如山 ========== -->
+  <section class="section evidence" id="evidence">
+    <div class="section-head reveal">
+      <span class="section-index">05</span>
+      <h2 class="section-title">铁证如山</h2>
+      <p class="section-sub">IRREFUTABLE EVIDENCE</p>
+    </div>
+    <div class="evidence-tabs reveal" role="tablist" aria-label="证据分类">
+      <button class="evidence-tab active" role="tab" aria-selected="true" data-tab="third">第三方记录</button>
+      <button class="evidence-tab" role="tab" aria-selected="false" data-tab="perp">加害方自证</button>
+      <button class="evidence-tab" role="tab" aria-selected="false" data-tab="trial">司法判决</button>
+    </div>
+    <div class="evidence-panels">
+      <div class="evidence-panel active" id="panel-third" role="tabpanel">
+        <div class="evidence-item reveal"><span class="evidence-tag">拉贝日记</span><p>德国人约翰·拉贝，南京安全区国际委员会主席。其住所最多容纳 600 多名难民。他在日记中写道："对这种残酷的暴行是不能沉默的！"</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">魏特琳日记</span><p>美国传教士明妮·魏特琳在金陵女子文理学院设立妇女儿童难民收容所，保护上万名中国妇女。日记记录了日军的系统性暴行。</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">马吉影像</span><p>美国牧师约翰·马吉用 16 毫米摄影机秘密拍下多卷胶片，是迄今发现的唯一由留守欧美人士拍摄的动态影像，并赴东京审判出庭作证。</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">世界记忆名录</span><p>2015 年 10 月 9 日，《南京大屠杀档案》（含程瑞芳日记、贝德士文献、马吉胶片母片等）列入联合国教科文组织《世界记忆名录》。</p></div>
+      </div>
+      <div class="evidence-panel" id="panel-perp" role="tabpanel" hidden>
+        <div class="evidence-item reveal"><span class="evidence-tag">中岛今朝吾日记</span><p>日军第十六师团长中岛今朝吾写道："既然采取不俘虏的方针，便决定从一端开始处理掉……仅佐佐木部队就'处理'了约 15000 人。"</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">村田芳夫家书</span><p>1938 年 1 月 8 日，日本士兵村田芳夫在给父亲的信中写道："每天都在用日本刀斩杀中国败残兵或伤兵，并且把尸体全部抛入扬子江冲走，真痛快。"</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">大每小学生新闻</span><p>面向日本小学生的报纸连续报道"百人斩竞赛"：向井敏明与野田毅从 86:65 一路杀到 106:105，并宣扬"千人斩誓言"，证明暴行在日本国内家喻户晓。</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">日军相册</span><p>日军军官助川静二的 6 本私人相册、伏木保之的 20 本手写日志等，由侵略者自己留下，是进攻南京、毒气战与暴行的第一手证据。</p></div>
+      </div>
+      <div class="evidence-panel" id="panel-trial" role="tabpanel" hidden>
+        <div class="evidence-item reveal"><span class="evidence-tag">东京审判</span><p>远东国际军事法庭判决书以"攻击南京""南京大屠杀"两个专章认定暴行：日军在占领后最初六周内屠杀平民和俘虏 20 万人以上，且不含被抛江、焚毁的尸体。松井石根被处绞刑。</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">南京审判</span><p>中国南京军事法庭判决书认定：集体屠杀 28 案 19 万余人，零散屠杀 15 万余具，"被害总数达三十万人以上"。谷寿夫、"百人斩"刽子手等被判死刑。</p></div>
+        <div class="evidence-item reveal"><span class="evidence-tag">铁案定性</span><p>南京大屠杀是日本军国主义犯下的残暴罪行，早已被东京审判明确认定为"屠杀"而非所谓"事件"，这是历史事实，也是历史定论，不容任何歪曲、模糊。</p></div>
+      </div>
+    </div>
+    <p class="source-line reveal">资料来源：中央党史和文献研究院《南京大屠杀铁案不容篡改》· 光明日报 · 纪念馆官网</p>
+  </section>
+
+  <!-- ========== 屠城铁证 ========== -->
+  <section class="section archives" id="archives">
+    <div class="section-head reveal">
+      <span class="section-index">06</span>
+      <h2 class="section-title">屠城铁证</h2>
+      <p class="section-sub">EVIDENCE OF THE MASSACRE</p>
+    </div>
+    <p class="archives-intro reveal">以下影像真实记录了 1937 年南京的浩劫，画面令人沉痛。它们是被日军刻意掩盖、却被幸存者与第三方冒着生命危险保存下来的铁证——正视苦难，是为了不让真相湮灭，为了铭记历史、珍爱和平。</p>
+    <p class="archives-warning reveal">以下内容包含遇难者遗体等惨烈画面，可能引起不适，请做好心理准备。</p>
+    <div class="archives-grid">
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/01-safety-zone-committee.jpg" alt="南京大屠杀遇难者遗体，日军焚烧灭证" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>焚烧灭证</h3>
+          <p>日军将屠杀后的遇难者遗体浇上汽油焚烧，妄图掩盖罪行。暴行留下的证据，反而成为钉死侵略者的铁证。</p>
+          <span class="archive-src">1937—1938 年 · 历史档案照片 · 公有领域</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/02-refugee-shelter.jpg" alt="红卍字会成员收殓掩埋遇难者遗体" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>收殓掩埋</h3>
+          <p>南京红卍字会成员正在收尸、掩埋遇难者。当时城中尸横遍野，慈善机构冒着危险收敛遗骸。</p>
+          <span class="archive-src">1937—1938 年 · 历史档案照片 · 公有领域</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/03-vautrin-refugees.jpg" alt="日军百人斩杀人竞赛的报纸报道合影" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>"百人斩"竞赛</h3>
+          <p>日本《东京日日新闻》刊登两名日军军官进行杀人比赛的报道。这张加害方的自证照片，战后成为审判的铁证。</p>
+          <span class="archive-src">1937 年 · 日本报刊原件 · 公有领域</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/08-bodies-aerial.jpg" alt="俯瞰地面上的遇难者遗体" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>无人收敛的遗骸</h3>
+          <p>从高处俯瞰，遇难者遗体散落在地面，无人收殓。浩劫之后，死难者仍不得安宁。</p>
+          <span class="archive-src">1937—1938 年 · 历史档案照片 · 公有领域</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/12-japanese-swords.jpg" alt="侵华日军士兵手持军刀的历史照片" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>持刀的士兵</h3>
+          <p>侵华日军士兵手持军刀的留影。刀锋之下，是无数手无寸铁的平民。加害者镜头里的从容，恰是暴行最冷的注脚。</p>
+          <span class="archive-src">1937 年 · 历史档案照片</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/13-riverbank-bodies.jpg" alt="江岸边堆积的南京大屠杀遇难者遗体" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>江岸的遇难者</h3>
+          <p>江岸边层层堆积的遇难者遗体。曾经的码头与滩涂，成了三十万同胞最后的归处。江水无声，见证着那场浩劫。</p>
+          <span class="archive-src">1937—1938 年 · 历史档案照片</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/14-bayonet-attack.jpg" alt="侵华日军用刺刀残害中国平民的历史照片" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>刺刀之下</h3>
+          <p>日军士兵正以刺刀残害手无寸铁的中国百姓。这样的画面，在当时被当作"战果"拍下，如今成了不可抵赖的罪证。</p>
+          <span class="archive-src">1937 年 · 历史档案照片</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/15-beheaded-victims.jpg" alt="南京大屠杀中被日军残害的遇难者头颅" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>"杀人祭马"的见证</h3>
+          <p>被残害的遇难者头颅。幸存见证人张春山、朱成福证言：日军砍下人头"祭马"，将头颅扔在马坟前，"血满地"。这张照片，与口述彼此印证。</p>
+          <span class="archive-src">1937 年 · 历史档案照片 · 纪念馆征集的证言配套影像</span>
+        </figcaption>
+      </figure>
+
+      <figure class="archive-card reveal">
+        <div class="archive-img-wrap">
+          <img src="assets/16-atrocity-scene.jpg" alt="侵华日军残害中国平民的现场历史照片" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="archive-placeholder"><span>影像待载入</span><small>详见下方来源链接</small></div>
+        </div>
+        <figcaption>
+          <h3>暴行现场</h3>
+          <p>几名日军士兵围住一名中国百姓施暴。那一刻的挣扎与呼号，早已湮灭在时间里，只剩下这张照片替他们发声。</p>
+          <span class="archive-src">1937 年 · 历史档案照片</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="source-line reveal">影像来源：历史档案照片 · 百度百科收录 · 搜狐报道《南京大屠杀见证人揭露日军"杀人祭马"暴行》（2017.12.09） &nbsp;|&nbsp; 部分影像版权归原权利人所有，仅作非商业纪念、教育用途 &nbsp;|&nbsp; 正视苦难，铭记历史，珍爱和平</p>
+  </section>
+
+  <!-- ========== 铭记与传承 ========== -->
+  <section class="section remembrance" id="remembrance">
+    <div class="section-head reveal">
+      <span class="section-index">07</span>
+      <h2 class="section-title">铭记与传承</h2>
+      <p class="section-sub">REMEMBRANCE & LEGACY</p>
+    </div>
+
+    <div class="wall-block reveal">
+      <p class="wall-caption">遇难者名单墙</p>
+      <div class="wall-of-names" id="wallOfNames" aria-label="遇难者名单墙示意，名字已增至一万余个"></div>
+      <p class="wall-desc">1995 年建，初刻 3000 个遇难者姓名，象征 30 万遇难同胞。30 多年来历经增刻，名字已增至一万余个。2017 年起，每年公祭日由志愿者一笔一画描新。</p>
+    </div>
+
+    <div class="legacy-grid">
+      <div class="legacy-card reveal"><span class="legacy-num">44<small>人</small></span><h3>历史记忆传承人</h3><p>已完成五批认证，幸存者后代接过讲述的接力棒。</p></div>
+      <div class="legacy-card reveal"><span class="legacy-num">12.13</span><h3>国家公祭日</h3><p>每年此日 10 时举行公祭仪式，防空警报鸣响，全民默哀一分钟。</p></div>
+      <div class="legacy-card reveal"><span class="legacy-num">50<small>+</small></span><h3>国家与地区</h3><p>《日本侵华南京大屠杀研究》多语种杂志发行覆盖 50 多个国家和地区。</p></div>
+    </div>
+
+    <div class="legacy-quotes reveal">
+      <p>"铭记历史，不是为了延续仇恨，而是为了汲取教训，守护来之不易的和平。"</p>
+      <p class="legacy-quote-attr">—— 纪念馆馆长 周峰</p>
+      <p>"忘记过去的苦难可能招致未来的灾祸。"</p>
+      <p class="legacy-quote-attr">—— 中国法官 梅汝璈</p>
+    </div>
+  </section>
+
+  <!-- ========== 默哀互动 ========== -->
+  <section class="section silence-section" id="silence">
+    <div class="silence-inner reveal">
+      <p class="silence-kicker">以 国 之 名 · 祭 我 同 胞</p>
+      <h2 class="silence-title">为遇难同胞默哀</h2>
+      <p class="silence-desc">每 12 秒，就有一个生命在这六周里逝去。<br>请停留片刻，为 30 万以上遇难同胞低头默哀。</p>
+      <button class="silence-btn" id="silenceBtn">
+        <span class="silence-btn-icon">🕯</span>
+        <span>点亮烛光 · 默哀一分钟</span>
+      </button>
+      <p class="silence-hint">鸣响防空警报时，无论你在哪里、正在做什么，请停下一分钟。</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- 默哀全屏遮罩 -->
+<div class="silence-overlay" id="silenceOverlay" aria-hidden="true">
+  <div class="silence-overlay-inner">
+    <div class="memorial-candle"><div class="candle-flame"></div><div class="candle-body"></div></div>
+    <p class="silence-overlay-label">默 哀</p>
+    <div class="silence-countdown" id="silenceCountdown">60</div>
+    <p class="silence-overlay-note">向南京大屠杀死难者致哀</p>
+    <button class="silence-exit" id="silenceExit">结束默哀</button>
+  </div>
+</div>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-num">1937·12·13</span>
+      <p>铭记历史 &nbsp;·&nbsp; 珍爱和平 &nbsp;·&nbsp; 吾辈自强</p>
+    </div>
+    <div class="footer-sources">
+      <h4>资料来源</h4>
+      <ul>
+        <li><a href="https://www.19371213.org.cn/" target="_blank" rel="noopener">侵华日军南京大屠杀遇难同胞纪念馆官网</a></li>
+        <li><a href="https://www.qstheory.cn/2018-05/02/c_1122773006.htm" target="_blank" rel="noopener">求是网 · 遇难者人数不容篡改</a></li>
+        <li><a href="https://www.dswxyjy.org.cn/n/2015/0819/c396983-27485141.html" target="_blank" rel="noopener">中央党史和文献研究院 · 铁案不容篡改</a></li>
+        <li><a href="http://www.19371213.org.cn/" target="_blank" rel="noopener">南京大屠杀档案 · 世界记忆名录</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>本站为非商业性质的历史教育纪念页面，史料均引自公开权威来源，旨在铭记历史、珍爱和平。</p>
+    <p>南京大屠杀死难者国家公祭日 · 12 月 13 日</p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
